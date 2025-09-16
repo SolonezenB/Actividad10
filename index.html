@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Reportar Incidente</title>
+<style>
+  :root { --accent: #2b8aef; --bg:#f5f7fb; --card:#fff; --danger:#dc3545; }
+  body{font-family: Arial, sans-serif; background:var(--bg); margin:0; padding:20px; display:flex; justify-content:center;}
+  .card{width:100%; max-width:720px; background:var(--card); border-radius:10px; padding:18px; box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+  h1{margin:0 0 12px; color:#153d6b;}
+  label{display:block; margin:10px 0 6px; font-weight:600; color:#333;}
+  input[type="text"], input[type="file"], textarea, select {width:100%; padding:10px; border-radius:8px; border:1px solid #d1d9e6; box-sizing:border-box;}
+  textarea{min-height:90px; resize:vertical;}
+  .row{display:flex; gap:12px;}
+  .col{flex:1;}
+  .controls{display:flex; gap:10px; margin-top:12px;}
+  button{padding:10px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:700;}
+  .btn-primary{background:var(--accent); color:white;}
+  .btn-secondary{background:#e6eefc; color:var(--accent); font-weight:600;}
+  .hint{font-size:13px; color:#666; margin-top:6px;}
+  @media(max-width:520px){ .row{flex-direction:column;} }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Reportar Incidente</h1>
+    <form id="reportForm">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Seleccionar...</option>
+        <option> Bache </option>
+        <option> Alumbrado </option>
+        <option> Recolección de residuos </option>
+        <option> Otro </option>
+      </select>
+
+      <label for="titulo">Título breve</label>
+      <input id="titulo" name="titulo" type="text" placeholder="Ej: Bache grande en Av. San Martín" required>
+
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" placeholder="Describe lo que sucede, riesgos, referencia..." required></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="foto">Foto (opcional)</label>
+          <input id="foto" name="foto" type="file" accept="image/*">
+        </div>
+        <div class="col">
+          <label for="ubicacion">Ubicación (dirección o coordenadas)</label>
+          <input id="ubicacion" name="ubicacion" type="text" placeholder="Ej: Av. San Martín 1234 o 'geo:'">
+          <div class="hint">También puedes usar el botón para obtener ubicación.</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn-secondary" id="locBtn">Obtener mi ubicación</button>
+        <button type="submit" class="btn-primary">Enviar reporte</button>
+      </div>
+    </form>
+  </div>
+
+<script>
+document.getElementById('locBtn').addEventListener('click', ()=> {
+  if(!navigator.geolocation){ alert('Geolocalización no soportada'); return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    const lat = p.coords.latitude.toFixed(6), lon = p.coords.longitude.toFixed(6);
+    document.getElementById('ubicacion').value = lat + ', ' + lon;
+  }, err => alert('No se pudo obtener ubicación: ' + err.message));
+});
+
+document.getElementById('reportForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  alert('Reporte enviado (prototipo). Aquí se llamaría al endpoint backend para almacenar y pasar por la RNA.');
+});
+</script>
+</body>
+</html>
+

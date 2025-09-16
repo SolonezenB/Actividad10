@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Panel - Incidentes</title>
+<style>
+  body{font-family:Arial, sans-serif; margin:0; background:#f4f6fb; padding:18px;}
+  header{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  h2{margin:0; color:#153d6b;}
+  .card{background:#fff; border-radius:10px; padding:12px; box-shadow:0 6px 14px rgba(0,0,0,0.05);}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th,td{padding:10px; text-align:left; border-bottom:1px solid #eef2fb;}
+  th{background:#fbfdff; font-weight:700; color:#333;}
+  .badge{padding:6px 8px; border-radius:8px; font-weight:700; font-size:13px;}
+  .high{background:#fdecea; color:#b91c1c;}
+  .med{background:#fff7e6; color:#b36b00;}
+  .low{background:#ecfdf5; color:#056a3b;}
+  .actions button{margin-right:6px; padding:6px 10px; border-radius:8px; border:none; cursor:pointer;}
+  .assign{background:#2b8aef;color:#fff;}
+  .resolve{background:#28a745;color:#fff;}
+</style>
+</head>
+<body>
+  <header>
+    <h2>Admin — Incidentes</h2>
+    <div>Usuario: admin@example.com</div>
+  </header>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#1023</td>
+          <td>Bache grande en Av. San Martín</td>
+          <td>Bache</td>
+          <td><span class="badge high">ALTA</span></td>
+          <td>Pendiente</td>
+          <td>2025-09-15</td>
+          <td class="actions">
+            <button class="assign">Asignar</button>
+            <button class="resolve">Marcar resuelto</button>
+          </td>
+        </tr>
+        <tr>
+          <td>#1099</td>
+          <td>Farola apagada</td>
+          <td>Alumbrado</td>
+          <td><span class="badge med">MEDIA</span></td>
+          <td>En proceso</td>
+          <td>2025-09-14</td>
+          <td class="actions">
+            <button class="assign">Ver</button>
+            <button class="resolve">Marcar resuelto</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
